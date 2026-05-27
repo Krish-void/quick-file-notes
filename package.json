@@ -1,0 +1,109 @@
+{
+  "name": "quick-file-notes",
+  "displayName": "Quick File Notes",
+  "description": "Attach personal notes to any file or folder in VS Code Explorer. Bookmark icons, hover previews, persistent storage.",
+  "version": "1.0.0",
+  "publisher": "krisdev",
+  "license": "MIT",
+  "homepage": "https://github.com/Krish-void/quick-file-notes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Krish-void/quick-file-notes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Krish-void/quick-file-notes/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Notebooks"
+  ],
+  "keywords": [
+    "notes",
+    "file notes",
+    "bookmarks",
+    "annotations",
+    "explorer",
+    "sticky notes",
+    "reminder",
+    "todo",
+    "comments"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickFileNotes.addNote",
+        "title": "Note",
+        "category": "Quick File Notes",
+        "icon": "$(note)"
+      },
+      {
+        "command": "quickFileNotes.clearAllNotes",
+        "title": "Clear All Notes",
+        "category": "Quick File Notes",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "quickFileNotes.addNote",
+          "group": "navigation@999",
+          "when": "explorerResourceIsFolder || resourceScheme == file"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "quickFileNotes.addNote"
+        },
+        {
+          "command": "quickFileNotes.clearAllNotes"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Quick File Notes",
+      "properties": {
+        "quickFileNotes.showDecorations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show 📌 bookmark badge on files/folders that have notes"
+        },
+        "quickFileNotes.showHoverPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show note preview when hovering over annotated files in Explorer"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/vsce": "^3.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.3.0"
+  }
+}

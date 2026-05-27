@@ -3,7 +3,7 @@
   "displayName": "Quick File Notes",
   "description": "Attach personal notes to any file or folder in VS Code Explorer. Bookmark icons, hover previews, persistent storage.",
   "version": "1.0.0",
-  "publisher": "krisdev",
+  "publisher": "Krish-void",
   "license": "MIT",
   "homepage": "https://github.com/Krish-void/quick-file-notes",
   "repository": {
@@ -16,10 +16,12 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": [
-    "Other",
-    "Notebooks"
-  ],
+ "categories": [
+  "Productivity",
+  "Other"
+],
+  "pricing": "Free",
+  
   "keywords": [
     "notes",
     "file notes",
@@ -32,8 +34,9 @@
     "comments"
   ],
   "galleryBanner": {
-    "color": "#1e1e2e",
-    "theme": "dark"
+     "color": "#0f172a",
+  "theme": "dark"
+
   },
   "activationEvents": [
     "onStartupFinished"
